@@ -38,7 +38,7 @@ sancion OR amonestacion
 ```
 
 ```text
-hostigamiento sexual
+hostigamiento AND sexual
 ```
 
 ### App Preview
@@ -142,6 +142,11 @@ The custom query parser converts standard user inputs into structured, valid FTS
 
 ```text
 servir-document-search/
+├── assets/
+│   ├── architecture.png        # System architecture diagram
+│   ├── home.png                # Home page screenshot
+│   └── search_results.png      # Search results screenshot
+│
 ├── db/
 │   ├── connection.py           # SQLAlchemy engine and session setup
 │   ├── models.py               # Declarative database models
@@ -165,6 +170,8 @@ servir-document-search/
 │   └── text.py                 # Text normalization utility
 │
 ├── .gitignore                  # Git ignore rules
+├── LICENSE                     # MIT license
+├── README.md                   # Project documentation
 ├── app.py                      # Main Streamlit application entry point
 ├── config.py                   # Project configuration values and settings
 ├── create_db.py                # Database initialization and indexing script
