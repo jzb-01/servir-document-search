@@ -113,7 +113,7 @@ Each document is stored with metadata alongside its searchable content inside an
 | Field                | Type      | Description                                                  |
 | -------------------- | --------- | ------------------------------------------------------------ |
 | `id`                 | `INTEGER` | Primary key identifier.                                      |
-| `doc_type`           | `VARCHAR` | Document category (e.g., Resolution, Technical Report).      |
+| `doc_type`           | `VARCHAR` | Document category (resolution or report).                    |
 | `title`              | `VARCHAR` | Official title of the document.                              |
 | `link`               | `VARCHAR` | Source URL to the original PDF asset.                        |
 | `content`            | `TEXT`    | Raw extracted text used for rendering context snippets.      |
@@ -208,7 +208,7 @@ Once running, open your web browser and navigate to: `http://localhost:8501`
 
 - **Building the Search Parser Engine:** Crafting a custom search experience that successfully integrates multi-term inputs, literal phrases, boolean evaluations, and automated relevance ranking without relying on bloated external dependencies.
 - **Accent-Insensitive String Mapping:** Implementing clean full-text searches across text in Spanish. The engine strips accents to ensure high query recall, but the application must still preserve and display the original properly accented snippets in the final UI.
-- **PDF Extraction Pipelines:** Managing large-scale text extractions from diverse administrative PDFs. The scraper must consistently clean unstructured formatting, bypass non-semantic document artifacts, and securely serialize text records to the database.
+- **PDF Extraction Pipelines:** Managing large-scale text extractions from diverse administrative PDFs. The scraper must consistently clean unstructured formatting, bypass non-semantic document artifacts, and store text records in the database.
 
 ---
 
@@ -216,10 +216,10 @@ Once running, open your web browser and navigate to: `http://localhost:8501`
 
 Through designing and developing this project, I gained practical, hands-on experience in:
 
-- **Information Retrieval (IR) Concepts:** Building document indexing and retrieval systems using full-text search techniques.
+- **Information Retrieval Concepts:** Building document indexing and retrieval systems using full-text search techniques.
 - **Advanced Database Querying:** Working directly with SQLite FTS5 configuration blocks and parsing complex user input into clean SQL logical instructions.
-- **Relevance Scoring:** Using BM25 ranking to prioritize documents that are most relevant to a user's query.
-- **Web Scrapers & Document Extraction:** Constructing target data pipelines using Python (`Requests`, `BeautifulSoup4`) and raw text parsers (`pdfplumber`).
+- **Relevance Scoring:** Using BM25 ranking to prioritize documents that are most relevant to a user's query (The ones with most matches).
+- **Web Scrapers & Document Extraction:** Constructing data extraction pipelines using Python (`Requests`, `BeautifulSoup4`) and PDF processing tools (`pdfplumber`).
 - **UI Prototyping:** Structuring an accessible and interactive data-filtering dashboard with **Streamlit**.
 
 ---
@@ -230,7 +230,7 @@ Through designing and developing this project, I gained practical, hands-on expe
 - **Incremental Updates:** Refactor the scraper engine to detect newly added documents without wiping and rebuilding the entire index.
 - **Semantic Vector Search:** Incorporate sentence-transformer embeddings alongside BM25 to support conceptual and contextual query matches.
 - **Search Analytics:** Log anonymous search trends to detect commonly queried terms and missing documents.
-- **Data Portability:** Add export buttons allowing users to download their search query hits in CSV or PDF formats.
+- **Data Portability:** Add export buttons allowing users to download their results in CSV or PDF formats.
 
 ---
 
@@ -238,4 +238,4 @@ Through designing and developing this project, I gained practical, hands-on expe
 
 - **License:** Distributed under the MIT License. See `LICENSE` for details.
 - **Author:** Jordan Zarate
-- **Repository:** https://github.com/jzb-01/servir-document-search.git
+- **Repository:** https://github.com/jzb-01/servir-document-search
